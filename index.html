@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="CH26 – Deine Karte der 26 Schweizer Kantone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CH26">
+  <title>CH26</title>
+  <meta name="claude:search" content="CH26 is an interactive map of the 26 Swiss cantons for recording where you have been. Tap a canton and choose passed through, stopped, visited, stayed overnight or lived there; the map is coloured by level and counts cantons and points. It works like a visited-places travel map, in German, French, Italian and English, without an account.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-mask.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./web.css">
+
+  <script defer src="./icons.js"></script>
+  <script defer src="./geography.js"></script>
+  <script defer src="./cantons.js"></script>
+  <script defer src="./seed.js"></script>
+  <script defer src="./native.js"></script>
+  <script defer src="./words.js"></script>
+  <script defer src="./language.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./license-text.js"></script>
+  <script defer src="./privacy.js"></script>
+  <script defer src="./postcard.js"></script>
+  <script defer src="./web.js"></script>
+
+
+
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <h1><img src="./alpine.svg" width="36" height="36" alt="">CH26</h1>
+    <nav data-aria="menu">
+      <button id="language" class="text-button" data-aria="language" aria-haspopup="dialog">
+        <svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M2.6 12h18.8"/></svg>
+        <span id="lang-tag">DE</span><i data-icon="ChevronDown"></i>
+      </button>
+      <button id="help" class="text-button" data-aria="help"><i data-icon="CircleHelp"></i><span><span data-text="help"></span></span></button>
+      <button id="share" class="primary"><i data-icon="Share2"></i><span data-text="share"></span></button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <section class="summary panel" data-aria="cantons">
+      <div class="numbers" aria-live="polite" aria-atomic="true">
+        <div class="metrics">
+          <div>
+            <h2 data-text="cantons"></h2>
+            <div class="metric"><strong id="reached">0</strong><span class="slash">/</span><span>26</span></div>
+          </div>
+          <div>
+            <h2 data-text="score"></h2>
+            <div class="metric"><strong id="score">0</strong><span class="slash">/</span><span>156</span></div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div id="progress" role="progressbar" data-aria="cantons" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0"></div>
+          <b id="percentage">0%</b>
+        </div>
+      </div>
+    </section>
+    <div class="workbench">
+      <section class="atlas panel" data-aria="cantons" id="atlas">
+        <div class="toolbar">
+          <div role="group" data-aria="view" class="modes">
+            <button id="mode-map" aria-pressed="true" aria-controls="map-view"><i data-icon="Map"></i><span data-text="map"></span></button>
+            <button id="mode-list" aria-pressed="false" aria-controls="list-view"><i data-icon="List"></i><span data-text="list"></span></button>
+          </div>
+          <div class="list-search" hidden>
+            <i data-icon="Search"></i><input type="search" id="query" data-aria="query" autocomplete="off" placeholder="">
+          </div>
+        </div>
+        <div id="map-view">
+          <div class="compass" aria-hidden="true">
+            <b>N</b><svg viewBox="0 0 44 46" fill="none"><circle cx="22" cy="23" r="15.5" stroke="#b8c4cc"/><path d="M1 23h42M22 6v34" stroke="#bec8d0"/>
+            <path d="M22 1L15.5 23H22Z" fill="#f13c3b"/><path d="M22 1L28.5 23H22Z" fill="#c82932"/>
+            <path d="M22 45L15.5 23H22Z" fill="#394a5d"/><path d="M22 45L28.5 23H22Z" fill="#8793a2"/></svg>
+          </div>
+          <div id="map-stage">
+            <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-45 -39 1090 715" role="group" data-aria="pick"></svg>
+            <div id="map-tip" hidden></div>
+          </div>
+          <button id="journey" class="map-note" type="button"></button>
+          <div class="zoom">
+            <div class="zoom-step">
+              <button id="zoomin" data-aria="zoomIn"><i data-icon="Plus"></i></button>
+              <button id="zoomout" data-aria="zoomOut"><i data-icon="Minus"></i></button>
+            </div>
+            <button id="fit" data-aria="fit"><i data-icon="Scan"></i></button>
+          </div>
+        </div>
+        <div id="list-view" hidden>
+          <div id="list-filter" hidden></div>
+          <div id="canton-list"></div>
+        </div>
+      </section>
+      <aside class="panel side" id="side" data-aria="levels">
+        <div id="breakdown">
+          <div class="side-heading"><h2><span data-text="levels"></span></h2><button class="text-button" id="rules" data-aria="how"><i data-icon="Info"></i></button></div>
+          <div id="legend" data-aria="filter"></div>
+          <div class="actions">
+            <button class="text-button" id="undo" disabled><i data-icon="Undo2"></i><span data-text="undo"></span></button>
+            <button class="text-button" id="reset" disabled><i data-icon="RotateCcw"></i><span data-text="reset"></span></button>
+          </div>
+        </div>
+        <div id="editor" hidden></div>
+      </aside>
+    </div>
+    <div class="foot">
+      <div class="save-group"><span id="save-status"><i data-icon="CircleCheck"></i><span data-text="saved"></span></span>
+      <button id="data" class="text-button"><i data-icon="Database"></i><span data-text="data"></span></button></div>
+      <div class="legal-links"><button id="source" class="text-button"><span data-text="source"></span> ©swisstopo</button><button id="privacy" class="text-button"><span data-text="privacy"></span></button></div>
+    </div>
+  </main>
+  <dialog id="sheet" aria-labelledby="edit-title"></dialog>
+  <dialog id="modal" aria-labelledby="dialog-title"><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>CH26 benötigt JavaScript.</noscript>
+</body>
+</html>

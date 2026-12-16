@@ -1,0 +1,6 @@
+/* Browser build only (dist/web). */
+.top{padding-top:env(safe-area-inset-top)}
+html.framed #send{display:none!important}
+html.framed:not(.can-download) #download{display:none!important}
+.web-hint{color:var(--sub);font-size:.87rem;line-height:1.5;margin-top:.7rem;text-align:center}
+#share-preview img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
