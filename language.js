@@ -2,13 +2,15 @@
 const AUTO_LANGS=Object.keys(WORDS);
 const ENDONYMS={de:'Deutsch',fr:'Français',it:'Italiano',en:'English'};
 const PREF_KEY='ch26:language';
+// The first of the device's languages that the app offers (Swiss German counts as German).
+// A device with none of German, French, Italian or English starts in English.
 function automaticLanguage(tags) {
   for(let raw of tags){
     const k=raw.toLowerCase().split(/[-_]/)[0];
     if(k==='gsw')return 'de';
     if(AUTO_LANGS.includes(k))return k;
   }
-  return 'de';
+  return 'en';
 }
 function savedLanguage(){
   let raw;
